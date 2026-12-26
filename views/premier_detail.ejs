@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+  <link rel="stylesheet" href="/public/final.css">
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>クラブ名</td><td><%= data.name %></td></tr>
+    <tr><td>本拠地</td><td><%= data.city %></td></tr>
+    <tr><td>ホームスタジアム</td><td><%= data.stadium %></td></tr>
+  </table>
+  <div class="links">
+    <a href="/premier/edit/<%= id %>">編集</a>
+    <a href="/premier/delete/<%= id %>" onclick="return confirm('このクラブを削除しますか？')">削除</a>
+    <a href="/premier">クラブ一覧に戻る</a>
+  </div>
+</body>
+</html>

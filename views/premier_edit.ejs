@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の編集</title>
+  <link rel="stylesheet" href="/public/final.css">
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/premier/update/<%= id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>クラブ名</td><td><input type="text" name="name" value="<%= data.name %>" required></td></tr>
+      <tr><td>本拠地</td><td><input type="text" name="city" value="<%= data.city %>" required></td></tr>
+      <tr><td>ホームスタジアム</td><td><input type="text" name="stadium" value="<%= data.stadium %>" required></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <div class="links">
+    <a href="/premier">クラブ一覧に戻る</a>
+  </div>
+</body>
+</html>

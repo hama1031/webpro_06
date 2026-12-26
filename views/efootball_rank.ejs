@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= code %>のランキング</title>
+  <link rel="stylesheet" href="/public/final.css">
+</head>
+<body>
+  <h2><%= code %>（<%= name %>）のランキング</h2>
+  <table>
+    <tr><th>順位</th><th>選手名</th><th>カード</th><th>最大総合値</th></tr>
+    <% for( let row of data ) { %>
+      <tr>
+        <td><%= row.data.rank %>位</td>
+        <td><a href="/efootball/<%= row.number %>"><%= row.data.name %></a></td>
+        <td><%= row.data.card %></td>
+        <td><%= row.data.rating %></td>
+      </tr>
+    <% } %>
+  </table>
+  <% if( data.length == 0 ) { %>
+    <p>このポジションの選手はまだ登録されていません．</p>
+  <% } %>
+  <div class="links">
+    <a href="/efootball/create">追加</a>
+    <a href="/efootball">ポジション一覧に戻る</a>
+  </div>
+</body>
+</html>

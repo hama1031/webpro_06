@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.title %></title>
+  <link rel="stylesheet" href="/public/final.css">
+</head>
+<body>
+  <h2><%= data.title %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>公開年</td><td><%= data.year %></td></tr>
+    <tr><td>作品名</td><td><%= data.title %></td></tr>
+    <tr><td>主演俳優</td><td><%= data.actor %></td></tr>
+    <tr><td>概要</td><td><%= data.summary %></td></tr>
+  </table>
+  <div class="links">
+    <a href="/spiderman/edit/<%= id %>">編集</a>
+    <a href="/spiderman/delete/<%= id %>" onclick="return confirm('この作品を削除しますか？')">削除</a>
+    <a href="/spiderman">映画一覧に戻る</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>イーフト最強選手ランキング</title>
+  <link rel="stylesheet" href="/public/final.css">
+</head>
+<body>
+  <h2>イーフト最強選手ランキング：ポジション一覧</h2>
+  <table>
+    <tr><th>ポジション</th><th>名前</th><th>登録人数</th></tr>
+    <% for( let row of data ) { %>
+      <tr>
+        <td><a href="/efootball/position/<%= row.code %>"><%= row.code %></a></td>
+        <td><%= row.name %></td>
+        <td><%= row.count %>人</td>
+      </tr>
+    <% } %>
+  </table>
+  <div class="links">
+    <a href="/efootball/create">追加</a>
+    <a href="/">トップに戻る</a>
+  </div>
+</body>
+</html>

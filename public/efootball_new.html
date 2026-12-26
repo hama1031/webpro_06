@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>選手の新規登録</title>
+  <link rel="stylesheet" href="/public/final.css">
+</head>
+<body>
+  <h2>選手の新規登録</h2>
+  <form action="/efootball" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td><label for="position">ポジション</label></td><td>
+        <select id="position" name="position" required>
+          <option value="GK">GK（ゴールキーパー）</option>
+          <option value="CB">CB（センターバック）</option>
+          <option value="OSB">OSB（オフェンシブサイドバック）</option>
+          <option value="DSB">DSB（ディフェンシブサイドバック）</option>
+          <option value="DMF">DMF（ディフェンシブハーフ）</option>
+          <option value="CMF">CMF（センターハーフ）</option>
+          <option value="OMF">OMF（トップ下）</option>
+          <option value="ST">ST（セカンドトップ）</option>
+          <option value="CF">CF（センターフォワード・ラインブレイカー以外）</option>
+          <option value="CF-LB">CF-LB（センターフォワード・ラインブレイカー）</option>
+        </select>
+      </td></tr>
+      <tr><td><label for="rank">順位</label></td><td><input type="number" id="rank" name="rank" min="1" required></td></tr>
+      <tr><td><label for="name">選手名</label></td><td><input type="text" id="name" name="name" required></td></tr>
+      <tr><td><label for="card">カードの種類</label></td><td>
+        <select id="card" name="card" required>
+          <option value="エピック">エピック</option>
+          <option value="ビッグタイム">ビッグタイム</option>
+          <option value="ショータイム">ショータイム</option>
+          <option value="POTW">POTW</option>
+          <option value="ハイライト">ハイライト</option>
+          <option value="トレンド">トレンド</option>
+          <option value="通常">通常</option>
+        </select>
+      </td></tr>
+      <tr><td><label for="rating">最大総合値</label></td><td><input type="number" id="rating" name="rating" min="1" max="120" required></td></tr>
+      <tr><td><label for="comment">選んだ理由</label></td><td><textarea id="comment" name="comment" rows="3"></textarea></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <div class="links">
+    <a href="/efootball">ポジション一覧に戻る</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+  <link rel="stylesheet" href="/public/final.css">
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>ポジション</td><td><%= data.position %>（<%= positionName %>）</td></tr>
+    <tr><td>順位</td><td><%= data.rank %>位</td></tr>
+    <tr><td>選手名</td><td><%= data.name %></td></tr>
+    <tr><td>カードの種類</td><td><%= data.card %></td></tr>
+    <tr><td>最大総合値</td><td><%= data.rating %></td></tr>
+    <tr><td>選んだ理由</td><td><%= data.comment %></td></tr>
+  </table>
+  <div class="links">
+    <a href="/efootball/edit/<%= id %>">編集</a>
+    <a href="/efootball/delete/<%= id %>" onclick="return confirm('この選手を削除しますか？')">削除</a>
+    <a href="/efootball/position/<%= data.position %>"><%= data.position %>のランキングに戻る</a>
+  </div>
+</body>
+</html>

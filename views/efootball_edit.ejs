@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の編集</title>
+  <link rel="stylesheet" href="/public/final.css">
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/efootball/update/<%= id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ポジション</td><td>
+        <select name="position" required>
+          <% for( let p of positions ) { %>
+            <option value="<%= p.code %>" <%= p.code == data.position ? 'selected' : '' %>><%= p.code %>（<%= p.name %>）</option>
+          <% } %>
+        </select>
+      </td></tr>
+      <tr><td>順位</td><td><input type="number" name="rank" value="<%= data.rank %>" min="1" required></td></tr>
+      <tr><td>選手名</td><td><input type="text" name="name" value="<%= data.name %>" required></td></tr>
+      <tr><td>カードの種類</td><td>
+        <select name="card" required>
+          <% for( let c of cards ) { %>
+            <option value="<%= c %>" <%= c == data.card ? 'selected' : '' %>><%= c %></option>
+          <% } %>
+        </select>
+      </td></tr>
+      <tr><td>最大総合値</td><td><input type="number" name="rating" value="<%= data.rating %>" min="1" max="120" required></td></tr>
+      <tr><td>選んだ理由</td><td><textarea name="comment" rows="3"><%= data.comment %></textarea></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <div class="links">
+    <a href="/efootball/position/<%= data.position %>"><%= data.position %>のランキングに戻る</a>
+  </div>
+</body>
+</html>

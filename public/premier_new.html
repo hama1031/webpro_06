@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>クラブの新規登録</title>
+  <link rel="stylesheet" href="/public/final.css">
+</head>
+<body>
+  <h2>クラブの新規登録</h2>
+  <form action="/premier" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td><label for="name">クラブ名</label></td><td><input type="text" id="name" name="name" required></td></tr>
+      <tr><td><label for="city">本拠地</label></td><td><input type="text" id="city" name="city" required></td></tr>
+      <tr><td><label for="stadium">ホームスタジアム</label></td><td><input type="text" id="stadium" name="stadium" required></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <div class="links">
+    <a href="/premier">クラブ一覧に戻る</a>
+  </div>
+</body>
+</html>
